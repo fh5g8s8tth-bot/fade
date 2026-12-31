@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fade: beállítás</title>
+<style>
+  :root { --ink: #f0eff3; --soft: #a5a3ad; --hair: #2c2b31; --light: #1fd15f; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #000; color: var(--ink); font: 16px/1.6 "Segoe UI Variable Text", "Segoe UI", system-ui, sans-serif; }
+  main { max-width: 700px; margin: 0 auto; padding: 56px 24px 96px; }
+  h1 { font-weight: 300; font-size: 44px; line-height: 1.1; margin: 0 0 10px; }
+  h2 { font-weight: 600; font-size: 16px; margin: 52px 0 6px; display: flex; align-items: center; gap: 14px; }
+  h2::after { content: ""; flex: 1; border-top: 1px solid var(--hair); }
+  h3 { font-weight: 600; font-size: 16px; margin: 0 0 4px; }
+  p { margin: 0 0 10px; }
+  .soft { color: var(--soft); }
+  a { color: var(--ink); text-underline-offset: 3px; text-decoration-color: var(--light); }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 6px; }
+  li::marker { color: var(--soft); }
+  code { font: 14px Consolas, monospace; color: var(--light); overflow-wrap: anywhere; user-select: all; }
+  .step { display: grid; grid-template-columns: 56px 1fr; padding: 22px 0; border-bottom: 1px solid var(--hair); }
+  .step > b { font-weight: 300; font-size: 34px; line-height: 1; }
+  .step:last-of-type { border-bottom: 0; }
+  dl { margin: 6px 0 0; }
+  dt { font-weight: 600; margin-top: 16px; }
+  dd { margin: 0; color: var(--soft); }
+  @media (max-width: 480px) { .step { grid-template-columns: 40px 1fr; } h1 { font-size: 36px; } }
+</style>
+</head>
+<body>
+<main>
+  <h1>Fade</h1>
+  <p class="soft">Könnyű Spotify-lejátszó Windowsra. Az alábbiakat egyszer kell megcsinálni, utána csak elindítod.</p>
+
+  <h2>Ami kell hozzá</h2>
+  <ul>
+    <li><strong>Spotify Premium.</strong> Enélkül a Spotify dalai nem szólnak.</li>
+    <li>Windows 11, 64 bites. Windows 10-en még senki nem próbálta.</li>
+    <li>Telefon a Spotify appal, ugyanazon a wifin. Csak az első párosításhoz kell.</li>
+  </ul>
+
+  <h2>Beállítás</h2>
+
+  <div class="step"><b>1</b><div>
+    <h3>Csomagold ki a mappát</h3>
+    <p>Jobb kattintás a zipre, majd „Az összes kibontása”. Olyan helyre tedd, ahol maradhat, például a Dokumentumok közé.</p>
+  </div></div>
+
+  <div class="step"><b>2</b><div>
+    <h3>Indítsd el a „Beállítás” fájlt</h3>
+    <p>Egy fekete ablak végigvezet három dolgon, és megnyitja hozzájuk a Spotify oldalait. Azok angolul vannak.</p>
+    <ul>
+      <li><strong>Soloist.</strong> Ez a Spotify saját programja, ez adja a hangot. A böngésződ letölti, a beállító magától a helyére teszi.</li>
+      <li><strong>Client ID.</strong> Belépsz a <a href="https://developer.spotify.com/dashboard">Spotify fejlesztői oldalára</a> a saját fiókoddal, és ott „Create app”. A név és a leírás bármi lehet. A Redirect URI viszont pontosan ez legyen: <code>http://127.0.0.1:8898/callback</code> Mentés után az oldalon ott van a Client ID, azt kell bemásolnod.</li>
+      <li><strong>Kulcs.</strong> A <a href="https://developer.spotify.com/dashboard/soloist">Soloist oldalán</a> kérsz egyet, és azt is bemásolod. Ez titkos, ne add oda senkinek.</li>
+    </ul>
+  </div></div>
+
+  <div class="step"><b>3</b><div>
+    <h3>Jelentkezz be a Fade-ben</h3>
+    <p>Kattints a „Bejelentkezés” szóra, és engedélyezd a böngészőben. A jelszavadat a Fade nem látja.</p>
+  </div></div>
+
+  <div class="step"><b>4</b><div>
+    <h3>Válaszd ki a telefonodon</h3>
+    <p>Nyisd meg a Spotifyt a telefonodon, koppints az eszközök jelére, és válaszd ezt: <strong>Fade</strong>. Ha a Windows tűzfala kérdez, magánhálózaton engedélyezd. Ennyi, innentől a gépedről is indíthatsz mindent.</p>
+  </div></div>
+
+  <h2>Ha a Windows figyelmeztet</h2>
+  <p>Az első indításkor megjelenhet, hogy „A Windows megvédte a számítógépet”. Azért, mert a Fade-nek nincs fizetős digitális aláírása. A „További információ”, majd a „Futtatás mindenképpen” indítja el. Csak akkor tedd meg, ha a zipet attól kaptad, akitől vártad.</p>
+
+  <h2>Jó tudni</h2>
+  <dl>
+    <dt>A Soloist 90 naponként lejár</dt>
+    <dd>Ilyenkor nem szólnak a dalok. Futtasd újra a „Beállítás” fájlt, frisset kér, a többit kihagyja.</dd>
+    <dt>Kb. félévente újra be kell jelentkezni</dt>
+    <dd>Ezt a Spotify kéri.</dd>
+    <dt>Új változat</dt>
+    <dd>A Fade indításkor megnézi, van-e. Ha van, bal oldalt megjelenik az „Új változat”: kattints rá, letölti, és újraindul. Ha szól a zene, megáll. A beállításaid és a statisztikád megmaradnak.</dd>
+    <dt>Saját zenék</dt>
+    <dd>A Zene mappádban a „spotify” nevű mappából a .m4a fájlokat is lejátssza. A mappát a Fade beállításaiban átállíthatod.</dd>
+    <dt>Jobb gomb</dt>
+    <dd>A dalokon jobb gombbal nyílik a menü, például a listához adáshoz.</dd>
+    <dt>Mit tárol, és hol</dt>
+    <dd>A beállításaid, a hallgatási statisztikád és a listáid másolata a Fade mappájában marad. A belépésedet a Windows őrzi. A Fade csak a Spotifyjal beszél, és indításkor a GitHubon megnézi, van-e új változata. Oda nem küld rólad semmit.</dd>
+    <dt>Ha már nem kell</dt>
+    <dd>Töröld a mappát és az asztali ikont. A Soloist a kulcsodat külön helyen őrzi, azt is törölheted: <code>%LOCALAPPDATA%\soloist</code></dd>
+  </dl>
+
+  <h2>Ha valami nem megy</h2>
+  <dl>
+    <dt>Bejelentkezésnél nem nyílik meg a Spotify oldala</dt>
+    <dd>A Fade kiírja, mi hiányzik. Ha az azonosítód, akkor a „Beállítás” fájlt kell elindítanod. Ha csak a böngésző nem nyílt meg, kattints a „Cím másolása” szavakra, és illeszd be a címet a böngésződbe.</dd>
+    <dt>A böngészőben ez áll: INVALID_CLIENT</dt>
+    <dd>Nem pontos a Client ID vagy a Redirect URI. A Redirect URI-t a Spotify oldalán javíthatod. Rossz Client ID esetén töröld a mappából a „spotify-azonosito.txt” fájlt, és futtasd újra a beállítót.</dd>
+    <dt>A telefon nem látja a Fade-et</dt>
+    <dd>Legyen ugyanazon a wifin a kettő, a Fade legyen nyitva, és kapcsold ki a VPN-t. Nézd meg azt is, hogy a tűzfal nem tiltja-e a Soloistot.</dd>
+    <dt>A Fade azt írja, hogy a Soloistnak nincs kulcsa</dt>
+    <dd>Futtasd újra a beállítót, csak a hiányzó részt fogja kérni.</dd>
+  </dl>
+
+  <h2>Mi ez</h2>
+  <p class="soft">Magánhasználatra készült program, nem a Spotify terméke. A benne lévő nyílt forrású részek listája a LICENCEK.txt fájlban van.</p>
+</main>
+</body>
+</html>
